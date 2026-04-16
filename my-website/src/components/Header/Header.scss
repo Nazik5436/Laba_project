@@ -1,0 +1,167 @@
+.header {
+    width: 100%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    padding: 15px 0;
+    position: relative;
+    /* Важливо для фіксованого меню */
+    z-index: 100;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1a1a1a;
+        text-decoration: none;
+        z-index: 101;
+        /* Щоб логотип був над меню */
+    }
+
+    &__menu {
+        display: flex;
+        gap: 30px;
+    }
+
+    &__link {
+        text-decoration: none;
+        color: #4a4a4a;
+        font-weight: 500;
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: #c96e1a;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        z-index: 101;
+        /* Щоб кнопки були над меню */
+    }
+
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background-color: #c96e1a;
+        color: #ffffff;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+            background-color: #a85a13;
+        }
+    }
+
+    /* --- Стилі бургера (за замовчуванням прихований) --- */
+    &__burger {
+        display: none;
+        /* Не показуємо на комп'ютерах */
+        background: transparent;
+        border: none;
+        width: 30px;
+        height: 20px;
+        position: relative;
+        cursor: pointer;
+
+        span {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: #1a1a1a;
+            left: 0;
+            transition: all 0.3s ease;
+
+            &:nth-child(1) {
+                top: 0;
+            }
+
+            &:nth-child(2) {
+                top: 9px;
+            }
+
+            &:nth-child(3) {
+                bottom: 0;
+            }
+        }
+
+        /* Анімація перетворення на хрестик */
+        &.active {
+            span:nth-child(1) {
+                top: 9px;
+                transform: rotate(45deg);
+            }
+
+            span:nth-child(2) {
+                opacity: 0;
+            }
+
+            span:nth-child(3) {
+                bottom: 9px;
+                transform: rotate(-45deg);
+            }
+        }
+    }
+
+    /* --- АДАПТИВ (Планшети та Телефони) --- */
+    @media (max-width: 768px) {
+        &__burger {
+            display: block;
+            /* Показуємо бургер */
+        }
+
+        &__nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            /* Ховаємо меню за правий край екрана */
+            width: 250px;
+            height: 100vh;
+            background-color: #ffffff;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: right 0.4s ease;
+            /* Плавний виїзд */
+            padding-top: 80px;
+            /* Відступ зверху для логотипу */
+
+            &.active {
+                right: 0;
+                /* Висуваємо меню, коли воно активне */
+            }
+        }
+
+        &__menu {
+            flex-direction: column;
+            /* Робимо меню вертикальним */
+            align-items: flex-start;
+            padding: 0 30px;
+            gap: 25px;
+        }
+
+        &__link {
+            font-size: 18px;
+        }
+
+        &__btn-text {
+            display: none;
+            /* Можемо сховати текст кнопки "Кошик" на моб., лишивши іконку */
+        }
+
+        &__btn {
+            padding: 10px;
+        }
+    }
+}

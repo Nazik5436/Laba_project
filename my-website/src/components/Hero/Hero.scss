@@ -1,0 +1,134 @@
+.hero {
+    /* Тимчасове фото з Unsplash (заміниш потім на своє) */
+    background-image: url('https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?q=80&w=2000&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    min-height: 80vh;
+    /* Займає 80% висоти екрана */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+
+    /* Темне накладання (оверлей) */
+    &__overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        /* Напівпрозорий чорний колір */
+        z-index: 1;
+        /* Оверлей лежить ПІД текстом, але НАД картинкою */
+    }
+
+    /* Контейнер з текстом і кнопками */
+    &__content {
+        position: relative;
+        z-index: 2;
+        /* Текст лежить НАД оверлеєм */
+        text-align: center;
+        color: #ffffff;
+        max-width: 800px;
+        /* Не даємо тексту розтягуватися на весь екран */
+    }
+
+    &__title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+
+    &__subtitle {
+        font-size: 1.25rem;
+        font-weight: 400;
+        margin-bottom: 40px;
+        color: #eaeaea;
+    }
+
+    &__buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    /* Базовий стиль для всіх кнопок */
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 28px;
+        border-radius: 30px;
+        /* Овальні кнопки як на макеті */
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    /* Помаранчева кнопка */
+    &__btn--primary {
+        background-color: #c96e1a;
+        color: #ffffff;
+        border: 2px solid #c96e1a;
+
+        &:hover {
+            background-color: #a85a13;
+            border-color: #a85a13;
+        }
+    }
+
+    /* Біла кнопка */
+    &__btn--secondary {
+        background-color: #ffffff;
+        color: #1a1a1a;
+        border: 2px solid #ffffff;
+
+        &:hover {
+            background-color: #f0f0f0;
+        }
+    }
+
+    /* Прозора кнопка з обідком */
+    &__btn--outline {
+        background-color: transparent;
+        color: #ffffff;
+        border: 2px solid #ffffff;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+    }
+
+    /* --- АДАПТИВ (Планшети та Телефони) --- */
+    @media (max-width: 768px) {
+        min-height: 60vh;
+        /* Трохи менша висота на мобілках */
+
+        &__title {
+            font-size: 2.5rem;
+            /* Зменшуємо заголовок */
+        }
+
+        &__subtitle {
+            font-size: 1.1rem;
+        }
+
+        &__buttons {
+            flex-direction: column;
+            /* Ставимо кнопки в стовпчик */
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        &__btn {
+            width: 100%;
+            /* Кнопки на всю ширину контейнера */
+        }
+    }
+}
