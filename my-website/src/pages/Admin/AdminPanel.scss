@@ -1,0 +1,49 @@
+.admin-page {
+    padding: 40px;
+    background-color: #f9f9f9;
+    min-height: 100vh;
+
+    .admin-title {
+        text-align: center;
+        color: #0b1622;
+        margin-bottom: 40px;
+    }
+
+    .admin-section {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+
+        h2 {
+            margin-bottom: 20px;
+            color: #c96e1a;
+        }
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #0b1622;
+            color: white;
+        }
+    }
+
+    .message-card {
+        background: #f1f5f9;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        border-left: 4px solid #c96e1a;
+    }
+}

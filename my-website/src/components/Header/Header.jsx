@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Header.scss";
+import { useCart } from "../../context/CartContext.jsx";
 
 function Header() {
-  // Стан для перемикання мобільного меню (відкрито/закрито)
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { cartItems } = useCart();
+  const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
-  // Функція, яка змінює стан на протилежний
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
@@ -14,15 +15,12 @@ function Header() {
   return (
     <header className="header">
       <div className="header__container">
-        {/* Логотип */}
         <Link to="/" className="header__logo">
           Cheeses
         </Link>
 
-        {/* Навігація. Додаємо клас active, якщо isMenuOpen === true */}
         <nav className={`header__nav ${isMenuOpen ? "active" : ""}`}>
           <ul className="header__menu">
-            {/* Додаємо onClick, щоб меню закривалося при кліку на посилання */}
             <li>
               <Link to="/" className="header__link" onClick={toggleMenu}>
                 Головна
@@ -47,12 +45,13 @@ function Header() {
         </nav>
 
         <div className="header__actions">
-          {/* Кнопка / Кошик */}
           <Link to="/checkout" className="header__btn">
-            🛒 <span className="header__btn-text">Кошик</span>
+            🛒{" "}
+            <span className="header__btn-text">
+              Кошик {totalItems > 0 ? `(${totalItems})` : ""}
+            </span>
           </Link>
 
-          {/* Бургер-кнопка (з'явиться тільки на мобілках) */}
           <button
             className={`header__burger ${isMenuOpen ? "active" : ""}`}
             onClick={toggleMenu}

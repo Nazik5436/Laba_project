@@ -1,0 +1,85 @@
+.footer {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding-top: 60px;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+
+    &__column {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__logo {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #ffffff;
+        text-decoration: none;
+        margin-bottom: 20px;
+        display: inline-block;
+    }
+
+    &__description {
+        color: #a0a0a0;
+        line-height: 1.6;
+        max-width: 350px;
+    }
+
+    &__title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 25px;
+        color: #ffffff;
+    }
+
+    &__nav,
+    &__contacts {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        li {
+            color: #a0a0a0;
+        }
+
+        a {
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: #c96e1a;
+            }
+        }
+    }
+
+    &__bottom {
+        border-top: 1px solid #333333;
+        text-align: center;
+        padding: 20px 0;
+        color: #777777;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+        &__container {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        &__description {
+            max-width: 100%;
+        }
+    }
+}

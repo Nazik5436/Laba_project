@@ -4,7 +4,6 @@ import "./Hero.scss";
 function Hero() {
   return (
     <section className="hero">
-      {/* Темне накладання для покращення читабельності тексту */}
       <div className="hero__overlay"></div>
 
       <div className="hero__content">
